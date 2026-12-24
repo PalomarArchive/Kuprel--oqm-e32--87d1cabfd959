@@ -1,0 +1,272 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The squared negativity is monogamous on pure states of three parties (He-Vidal conjecture,
+    Theorem 1 of Lyu)
+  description: >-
+    For every pure state ψ of three parties A, B, C of arbitrary finite dimensions, the
+    negativities N(ρ) = (‖ρ^{T_A}‖₁ − 1)/2 of the reduced states ρ_AB and ρ_AC and of |ψ⟩⟨ψ|
+    across the cut A|BC satisfy N(A|B)² + N(A|C)² ≤ N(A|BC)², where ‖·‖₁ is the trace norm and
+    T_A the partial transpose on A. This is the monogamy of the squared negativity that He and
+    Vidal conjectured for systems of arbitrary dimension (2015), catalogued as Open Quantum
+    Problems entry E32, and claimed as Theorem 1 of Lyu, "Quantum Negativity Is Monogamous"
+    (arXiv:2611.40361v2, 2026). The Lean proof follows Lyu's argument. A unitary on A, which
+    changes none of the three negativities, makes the rows of ψ orthogonal; an explicit
+    contraction and the duality between the trace norm and contractions then give
+    N(A|BC) ≥ ((Σ s_i)² − Σ s_i²)/2 for the row norms s_i. The negativities of ρ_AB and ρ_AC are
+    attained by effects 0 ≤ P, Q ≤ 1, and block bounds for effects give a row-dominance
+    (copositivity) inequality showing p N(A|B) + q N(A|C) ≤ N(A|BC) whenever p, q ≥ 0 and
+    p² + q² ≤ 1. The trace norm, its duality with contractions and the variational formula for
+    the negative part of a Hermitian matrix are developed from Mathlib's spectral theorem. Only
+    the inequality is formalized: Lyu's characterization of the equality cases, the sharpness of
+    the constant and of the exponent, the corollaries on the three-tangle and the extension to
+    mixed states are not.
+  authors:
+    - "Brett Kuprel"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Brett Kuprel"
+
+classification:
+  arxiv:
+    - "quant-ph"
+    - "math-ph"
+  msc2020:
+    - "81P42"
+    - "81P40"
+    - "15A60"
+    - "15A45"
+    - "15B48"
+
+sources:
+  - title: "Quantum Negativity Is Monogamous"
+    authors:
+      - "Liuke Lyu"
+    id: "arXiv:2611.40361v2"
+    type: "paper"
+    location: >-
+      https://arxiv.org/abs/2611.40361v2 (version 2 of 4 December 2026; version 1 of 30 November
+      2026), Theorem 1
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      The compared theorem is Theorem 1 of the paper, the inequality for every pure state of three
+      parties of any finite dimensions, unchanged. The relationship is formalizes, not adapts or
+      independently-proves, because the result is the paper's theorem and the Lean proof follows
+      its argument: the witness form with effects, the block bounds from P − P² ≥ 0, the bound for
+      one column, the sum over a row, and copositivity. It differs in details. (1) A unitary on A
+      that makes the rows of ψ orthogonal replaces the Schmidt decomposition, and rows of norm zero
+      are allowed; the witness and row-dominance steps work with the rows F_i = s_i w_i and never
+      divide by the s_i. (2) Only the lower bound
+      (Σ s_i)² ≤ ‖ψ^{T_A}‖₁ is proved, by an explicit contraction and trace-norm duality, instead of
+      the formula N(A|BC) = Σ_{i<j} s_i s_j. (3) Only the attained halves of the two variational
+      formulas are used. (4) The proof works with the rows F_i = s_i w_i, not with the paper's
+      matrix M. The bound of Lemma 1(b) and the Cauchy-Schwarz inequality are used in row i and in
+      row j together (pair_bound). This bounds each off-diagonal term below by −(β_ij + β_ji)/2,
+      where β_ij is the paper's b_j for row i multiplied by s_i². The sum of these bounds is
+      controlled by the diagonal terms, as in Lemma 1(c). Neither Lemma 1 itself, for every set S
+      of indices, nor the copositivity of M for every vector is stated. The characterization of the
+      equality cases (new in version 2), the
+      sharpness examples, the corollaries and the mixed-state extension are not formalized. The
+      paper's acknowledgements say that its theorem and proof were developed in collaboration with
+      Claude Opus 5.5 (Anthropic) and Gemini (Google).
+  - title: "Disentangling theorem and monogamy for entanglement negativity"
+    authors:
+      - "Huan He"
+      - "Guifré Vidal"
+    id: "arXiv:1401.5843"
+    type: "paper"
+    location: "Phys. Rev. A 91, 012339 (2015), doi:10.1103/PhysRevA.91.012339"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Poses the question. As the catalogue entry describes, He and Vidal recalled the three-qubit
+      case, found no violation in numerical searches over random pure states of m ⊗ m ⊗ m systems
+      for m = 2, 3, 4, and conjectured the inequality for arbitrary three-party systems. Their
+      disentangling theorem is neither formalized nor used here.
+  - title: "Constraint on teleportation over multipartite pure states"
+    authors:
+      - "Jeong San Kim"
+      - "Jaewoo Joo"
+      - "Soojoon Lee"
+    id: "arXiv:1010.3936"
+    type: "paper"
+    location: "Eur. Phys. J. D 65, 593 (2011), doi:10.1140/epjd/e2011-20404-9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      According to Lyu's paper, the same inequality, with the negativities normalized by d − 1,
+      appeared earlier in this paper for qudits. This paper was not read for this formalization.
+  - title: "Monogamy inequality in terms of negativity for three-qubit states"
+    authors:
+      - "Yong-Cheng Ou"
+      - "Heng Fan"
+    id: "arXiv:quant-ph/0702127"
+    type: "paper"
+    location: "Phys. Rev. A 75, 062308 (2007), doi:10.1103/PhysRevA.75.062308"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Proves the inequality for three qubits, as Lyu's paper and the catalogue entry report. The
+      formalization covers all finite dimensions and does not use this result. This paper was not
+      read for this formalization.
+  - title: "Computable measure of entanglement"
+    authors:
+      - "Guifré Vidal"
+      - "Reinhard F. Werner"
+    id: "arXiv:quant-ph/0102117"
+    type: "paper"
+    location: "Phys. Rev. A 65, 032314 (2002), doi:10.1103/PhysRevA.65.032314"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited by Lyu for the negativity N(ρ) = (‖ρ^{T_A}‖₁ − 1)/2, the quantity in the statement.
+      This paper was not read for this formalization.
+  - title: "E32: Monogamy of the squared negativity for three parties"
+    id: "https://openquantumproblems.com/p/E32"
+    type: "web discussion"
+    relationship: "background"
+    contributors:
+      - name: "Huan He"
+        role: "problem-proposer: conjectured the inequality for arbitrary dimensions (arXiv:1401.5843)"
+      - name: "Guifré Vidal"
+        role: "problem-proposer: conjectured the inequality for arbitrary dimensions (arXiv:1401.5843)"
+    author_endorsement: "not-contacted"
+    note: >-
+      The Open Quantum Problems catalogue entry, which states the question in this form and lists
+      Lyu's paper as a claimed solution (status: claimed solved). When this formalization was made,
+      its Lean field read "Not formalized". The statement in Challenge.lean was written from this
+      entry and checked against the paper.
+
+related_formalizations: []
+
+status:
+  scope: >-
+    The compared theorem is E32.negativityMonogamy : NegativityMonogamy, stated in Challenge.lean:
+    for all natural numbers dA, dB, dC and every ψ : Fin dA × Fin dB × Fin dC → ℂ with
+    Σ_x ‖ψ x‖² = 1, negativity (reducedAB ψ)² + negativity (reducedAC ψ)² ≤
+    negativity (pureState ψ)². Here negativity ρ = (traceNorm (partialTranspose ρ) − 1)/2,
+    partialTranspose transposes the first tensor factor, traceNorm is the sum of the singular
+    values, pureState ψ is |ψ⟩⟨ψ|, and reducedAB and reducedAC are the partial traces of |ψ⟩⟨ψ|
+    over C and over B; since A × B × C is A × (B × C), negativity (pureState ψ) is taken across
+    the cut A|BC. This is Theorem 1 of Lyu (arXiv:2611.40361v2) in all finite dimensions. Also
+    proved, but not compared: for a Hermitian matrix of trace one, the negativity is the sum of
+    the absolute values of the negative eigenvalues of its partial transpose
+    (E32.negativity_eq_sum_neg_eigenvalues). Not formalized: the characterization of the equality
+    cases (new in version 2 of the paper), the sharpness of the constant and of the exponent 2,
+    the corollaries on the residual tangle and the negativity three-tangle, and the extension to
+    mixed states with the convex-roof extended negativity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  gaps: >-
+    None for the compared statement. The claims of the paper listed under scope as not formalized
+    remain unformalized, and so does the standard fact that the inequality does not change if the
+    negativity is rescaled or the other party is transposed. No human expert has reviewed the
+    statement, the proofs or this metadata.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+        - "claude-opus-5-5"
+      framework: "Claude Code"
+      tool_setup: >-
+        Anthropic's Claude, running as Claude Code agents directed by Brett Kuprel on 24 December
+        2026, wrote everything in this repository. claude-opus-5-6 wrote the Lean statement
+        (E32/Defs.lean), the statements of the trace-norm library and a proof plan from Lyu's
+        paper, reviewed the statement in a separate agent, and wrote Blocks.lean (the row-dominance
+        argument) and a draft of the trace-norm proofs. claude-opus-5-5 completed the trace-norm
+        proofs, wrote Schmidt.lean and Main.lean, audited the result in a separate agent (clean
+        build with warnings as errors, axiom check, kernel replay with leanchecker, review of every
+        definition and docstring), ported the package from Lean 4.33.0 to Lean 4.37.1 with the
+        module system, and wrote the README, build.sh and this file. The proving agents worked in
+        parallel against fixed statements. Lean was run only through wrapper scripts around plain
+        lean and leanchecker, and Python was used for numerical checks of the statement.
+      cost:
+        wall_time: "about 2 hours on 24 December 2026, with several agents working in parallel"
+        spend_usd: "not tracked"
+        hardware: "a local Linux machine for the Lean builds; the models ran on Anthropic's servers"
+      prompting_notes: >-
+        The agents worked from the Open Quantum Problems entry, the LaTeX source of Lyu's paper and
+        a written proof plan derived from it, under fixed rules: never weaken or edit the
+        statement, no sorry and no axiom beyond propext, Classical.choice and Quot.sound, and every
+        file compiled with warnings as errors.
+  spend_usd: "not tracked"
+  notes: >-
+    AI assistance was material: Claude wrote the statement, the proofs and the documents. Brett
+    Kuprel directed the work and is the human author and maintainer. The
+    mathematics is credited to Lyu and the question to He and Vidal.
+
+fidelity:
+  divergences: >-
+    None in the statement, which is Theorem 1 of the paper. Modelling choices: (1) a pure state is
+    a function on Fin dA × Fin dB × Fin dC, a unit vector in a fixed product basis, which covers
+    every state of finite-dimensional parties once bases are chosen; if a dimension is 0 the
+    hypothesis cannot hold and the statement is vacuous. (2) The negativity is defined by the
+    formula (‖ρ^{T_A}‖₁ − 1)/2 for every square matrix, so it is −1/2 for the zero matrix; for
+    Hermitian matrices of trace one, which include the three matrices of the theorem, it equals
+    the sum of the absolute values of the negative eigenvalues of the partial transpose
+    (E32.negativity_eq_sum_neg_eigenvalues) and is nonnegative (E32.negativity_nonneg). (3) The
+    transpose is always taken on A and the factor 1/2 is kept, as in the paper. The proof differs
+    from the paper's in the details listed in the note of the first source.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude (claude-opus-5-6), a statement-review agent"
+    - "Claude (claude-opus-5-5), an audit agent"
+  notes: >-
+    Both reviewers are agents of the AI system that wrote the code, run separately from the agents
+    that wrote the proofs; no human expert has reviewed the statement or the proofs. Before the
+    proofs were written, the statement-review agent compared the statement with the catalogue
+    entry and the paper: it checked the index conventions by rfl in Lean, proved in a scratch file
+    that traceNorm agrees with the trace of the square root of Mᴴ M given by the continuous
+    functional calculus, proved that the Bell pair on AB times |0⟩ on C is normalized and has
+    negativities 1/2, 0 and 1/2 (so the hypothesis can be met and equality is attained), and found
+    no violation beyond rounding on 3840 random states of dimensions 1 to 4. After the proofs, the
+    audit agent rebuilt the Lean 4.33.0 version from a clean copy with warnings as errors, checked
+    the axioms, replayed every module with leanchecker, checked every definition against the paper,
+    read every docstring and comment, and checked small cases in Lean: the trace norms of five
+    small matrices, a product state, and the GHZ state. After the port to Lean 4.37.1, every module
+    was compiled
+    again with warnings as errors, the axioms were checked again, the audit's Lean checks passed
+    again, and the E32 declarations reachable from the statement had identical hashes in the
+    Challenge and Solution environments. These checks are in scratch files outside the
+    repository, except the axiom report in output/axioms.txt.
+
+alignment:
+  namespace: "E32"
+  statements:
+    - source: >-
+        Lyu, arXiv:2611.40361v2, Theorem 1: every pure state of three parties of any finite
+        dimensions satisfies N_AB² + N_AC² ≤ N_A², where N_A is the negativity across A|BC.
+      lean: "E32.negativityMonogamy"
+      module: "E32.Main"
+      status: "proved"
+      note: >-
+        The theorem compared by Comparator (lean/comparator.json): Challenge.lean states it with
+        sorry, and Solution.lean imports E32.Main, which proves it.
+    - source: >-
+        Lyu, arXiv:2611.40361v2, and the catalogue entry: since Tr ρ^{T_A} = 1, the negativity is
+        the sum of the absolute values of the negative eigenvalues of ρ^{T_A}.
+      lean: "E32.negativity_eq_sum_neg_eigenvalues"
+      module: "E32.Main"
+      status: "proved"
+      note: >-
+        Proved for every Hermitian matrix of trace one. A check of the definition of negativity,
+        not compared by Comparator.
+
+acknowledgements: >-
+  Lean 4 and Mathlib. The repository layout follows the Palomar template
+  (PalomarRegistry/PalomarTemplate). The trace-norm modules (E32/TraceNormAux.lean,
+  E32/TraceNorm.lean) were written for this campaign of formalizations of Open Quantum Problems
+  entries and are shared with the formalization of entry E36. The diagonalization step of
+  exists_rot_orthogonal in E32/Schmidt.lean adapts the theorem schmidt of Purifier.lean in Brett
+  Kuprel's own Lean library, as a comment there says.

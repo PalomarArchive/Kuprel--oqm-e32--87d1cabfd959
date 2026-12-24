@@ -1,0 +1,28 @@
+# Lean 4.37.1, Mathlib v4.37.1 (commit 58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf), 24 December 2026.
+# Made with the compile tools of the proof campaign, not with lean/build.sh, but with the same lean
+# binary, the same prebuilt Mathlib and the same options: every module was compiled in dependency
+# order with `lean -j1 -DautoImplicit=false -DwarningAsError=true` (Challenge.lean, which states the
+# theorem with `sorry` on purpose, without -DwarningAsError=true; the warning below is its whole
+# log); then lean was run on the file that build.sh writes to build/Axioms.lean, which holds
+# `import Solution`, the line `example : E32.NegativityMonogamy := E32.negativityMonogamy` and the
+# `#print axioms` commands. The lines below follow the format of build.sh's output. The leanchecker
+# replay of build.sh and `lake comparator` were not part of this run.
+E32.Defs: ok
+E32.TraceNormAux: ok
+E32.TraceNorm: ok
+E32.Blocks: ok
+E32.Schmidt: ok
+E32.Main: ok
+Challenge.lean:66:8: warning: declaration uses `sorry`
+Challenge: ok
+Solution: ok
+'E32.negativityMonogamy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.negativity_eq_sum_neg_eigenvalues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.weighted_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.core_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.sq_sum_weight_le_traceNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.exists_rot_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.negativity_kron_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.exists_effect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.norm_trace_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E32.exists_svd' depends on axioms: [propext, Classical.choice, Quot.sound]
