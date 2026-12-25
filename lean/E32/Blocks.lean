@@ -322,8 +322,10 @@ section Core
 variable {A B C : Type*} [Fintype A] [Fintype B] [Fintype C]
   [DecidableEq A] [DecidableEq B] [DecidableEq C]
 
-/-- **The core inequality** (Lyu's copositivity statement). For effects `P` on `A × B` and `Q` on
-`A × C`, weights `p, q ≥ 0` with `p² + q² ≤ 1`, and matrices `F i` of Hilbert-Schmidt norm `s i`,
+/-- **The core inequality**, which takes the place of Lyu's copositivity of his matrix `M`: it is
+stated for the rows `F i` themselves, and taking `F i = t_i w_i` with unit vectors `w_i` and
+`t_i ≥ 0` gives `tᵀ M t ≥ 0`. For effects `P` on `A × B` and `Q` on `A × C`, weights `p, q ≥ 0`
+with `p² + q² ≤ 1`, and matrices `F i` of Hilbert-Schmidt norm `s i`,
 `0 ≤ ½ ∑_{i ≠ j} s_i s_j + p ∑_{i,j} Re⟨F_j, P_ij F_i⟩ + q ∑_{i,j} Re⟨F_j, F_i Q_ijᵀ⟩`. -/
 theorem core_inequality {P : Matrix (A × B) (A × B) ℂ} {Q : Matrix (A × C) (A × C) ℂ}
     (hP : P.PosSemidef) (hP1 : (1 - P).PosSemidef) (hQ : Q.PosSemidef) (hQ1 : (1 - Q).PosSemidef)

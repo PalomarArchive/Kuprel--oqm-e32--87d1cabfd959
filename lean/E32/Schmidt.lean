@@ -161,7 +161,8 @@ omit [DecidableEq B] [DecidableEq C] in
 /-- Some unitary on `A` makes the rows `ψ(k, ·)` orthogonal: diagonalize `Ψ Ψᴴ`. -/
 theorem exists_rot_orthogonal (ψ : A × B × C → ℂ) :
     ∃ U ∈ unitaryGroup A ℂ, ∀ k l, k ≠ l → ∑ y, rot U ψ (k, y) * star (rot U ψ (l, y)) = 0 := by
-  -- Adapted from the user's library: quantum/lean/math/Purifier.lean (diagonalization in `schmidt`)
+  -- Adapted from the diagonalization in the theorem `schmidt` of `lean/math/Purifier.lean` in
+  -- Brett Kuprel's Lean library https://github.com/Kuprel/quantum (not part of this repository).
   let Ψ : Matrix A (B × C) ℂ := of fun a y => ψ (a, y)
   have hM : (Ψ * Ψᴴ).IsHermitian := isHermitian_mul_conjTranspose_self Ψ
   have e := hM.conjStarAlgAut_star_eigenvectorUnitary

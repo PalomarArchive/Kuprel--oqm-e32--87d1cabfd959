@@ -9,8 +9,8 @@ public import E32.Schmidt
 We prove `negativityMonogamy`: every normalized pure state `ψ` of three parties satisfies
 `N(A|B)² + N(A|C)² ≤ N(A|BC)²`. Huan He and Guifré Vidal conjectured this inequality
 (arXiv:1401.5843, Phys. Rev. A 91, 012339 (2015)). The claimed proof is due to Liuke Lyu
-(arXiv:2611.40361v2, Theorem 1). Only the inequality of Theorem 1 is formalized, not the
-characterization of the equality cases or the other claims of the paper.
+(arXiv:2611.40361v2), whose Theorem 1 is this inequality. The paper's other claims (the equality
+cases, sharpness, the corollaries and the mixed-state extension) are not formalized.
 
 The proof follows Lyu.
 1. A unitary on `A` changes none of the three negativities, and a suitable one makes the rows

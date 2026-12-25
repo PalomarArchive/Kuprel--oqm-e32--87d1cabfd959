@@ -7,16 +7,22 @@ axiom, no `native_decide` and no `sorry` outside the statement file
 [Challenge.lean](lean/Challenge.lean), and the theorem `E32.negativityMonogamy` depends only on
 `propext`, `Classical.choice` and `Quot.sound` ([output/axioms.txt](output/axioms.txt)). The theorem
 is not new: it is Theorem 1 of Liuke Lyu's preprint "Quantum Negativity Is Monogamous"
-(arXiv:2611.40361v2, 2026), the claimed proof of a conjecture of He and Vidal. What is new here is
-a machine-checked proof of it, which follows Lyu's argument with some steps done differently.
+(arXiv:2611.40361v2, 2026), the claimed proof of a conjecture of He and Vidal. This repository adds
+a machine-checked proof of it, which follows Lyu's argument with some steps done differently. No
+earlier formalization is known: Lyu's preprint contains no Lean code, the catalogue entry's Lean
+field read "Not formalized" when this work was done, and on 24 December 2026 neither the Palomar
+registry nor google-deepmind/formal-conjectures had an entry on the monogamy of the negativity. No
+wider search was made. The Lean statement, the proofs and these documents were written by
+Anthropic's Claude, running as Claude Code agents directed by Brett Kuprel, and were reviewed only
+by other Claude agents (see [AI use](#ai-use) and [Review](#review)).
 
 ## The question
 
 For a state ρ of two parties X and Y, the negativity is N(X|Y) = (‖ρ^{T_X}‖₁ − 1)/2, where
 ρ^{T_X} is the partial transpose on X and ‖·‖₁ is the trace norm, the sum of the singular values.
 For a state it is the sum of the absolute values of the negative eigenvalues of ρ^{T_X}. Open
-Quantum Problems entry E32 asks to prove or disprove that every pure state ψ of three parties A,
-B, C of arbitrary finite dimensions satisfies
+Quantum Problems entry [E32](https://openquantumproblems.com/p/E32) asks to prove or disprove that
+every pure state ψ of three parties A, B, C of arbitrary finite dimensions satisfies
 
     N(A|B)² + N(A|C)² ≤ N(A|BC)²,
 
@@ -25,16 +31,30 @@ itself, across the cut between A and the pair BC.
 
 This is a monogamy relation: a system strongly entangled with one partner cannot be strongly
 entangled with another. Coffman, Kundu and Wootters made this quantitative for three qubits with
-the squared concurrence. The negativity is computable for every mixed state of any dimension. Ou
-and Fan proved the inequality above for three qubits (2007). He and Vidal ("Disentangling theorem
-and monogamy for entanglement negativity", arXiv:1401.5843, Phys. Rev. A 91, 012339 (2015)) found
-no violation in numerical searches over random pure states of m ⊗ m ⊗ m systems for m = 2, 3, 4,
-and conjectured it for arbitrary three-party systems. According to Lyu, the same inequality, with
-the negativities normalized by d − 1, had appeared earlier for qudits in a paper of Kim, Joo and
-Lee (2011), and before his preprint it was known only in special cases, among them 2 ⊗ 2 ⊗ 2ⁿ,
-2 ⊗ 2 ⊗ 3 and a qubit A with d_B = d_C. Lyu claimed a proof in all finite dimensions as Theorem 1
-of arXiv:2611.40361 (version 1 of 30 November 2026, version 2 of 4 December 2026), a preprint that
-has not been peer reviewed. The catalogue lists the entry as claimed solved.
+the squared concurrence. Beyond qubits the squared concurrence is no longer monogamous (Lyu cites
+Ou, Phys. Rev. A 75, 034305 (2007), and Kim, Das and Sanders, Phys. Rev. A 79, 012329 (2009)). The
+negativity is computable for every mixed state of any dimension, so a proof for its square gives a
+computable entanglement measure with a monogamy relation in every dimension. The question belongs
+to entanglement theory in quantum information and, through Audenaert's reformulation as a
+block-matrix inequality (below), to matrix analysis.
+
+Ou and Fan proved the inequality above for three qubits (2007), as Lyu reports. He and Vidal
+("Disentangling theorem and monogamy for entanglement negativity", arXiv:1401.5843, Phys. Rev. A
+91, 012339 (2015)) found no violation in numerical searches over random pure states of
+m ⊗ m ⊗ m systems for m = 2, 3, 4, and conjectured it for pure states of arbitrary three-party
+systems. This account of their paper follows the catalogue entry, whose reviewers read it in full;
+it was not read for this formalization. According to Lyu, the same inequality, with the
+negativities normalized by d − 1, had appeared earlier for qudits in a paper of Kim, Joo and Lee
+(2011), and before his preprint it was known only in special cases: 2 ⊗ 2 ⊗ 2ⁿ (Luo and Li, Ann.
+Phys. 362, 511 (2015)), 2 ⊗ 2 ⊗ 3 (Gao, Yan and Gao, Results Phys. 31, 104983 (2021)) and, after
+Audenaert reformulated it as a block-matrix inequality, a qubit A with d_B = d_C (Audenaert, Linear
+Multilinear Algebra 63, 2526 (2015)). These three papers were not read for this formalization.
+The catalogue entry also reports that He and Vidal tested numerically, for four qubits, the
+generalization N(A|B₁⋯Bₙ)² ≥ Σᵢ N(A|Bᵢ)² to more parties; Lyu notes that his argument does not
+extend to it directly, and it is not addressed here. Lyu claimed a proof in all finite
+dimensions as Theorem 1 of arXiv:2611.40361 (version 1 of 30 November 2026, version 2 of 4
+December 2026), a preprint that has not been peer reviewed. The catalogue lists the entry as
+claimed solved.
 
 ## The result
 
@@ -106,10 +126,13 @@ These points come from the review of the statement and from the audit (see [Revi
   claims are not: the characterization of the equality cases (new in version 2), the sharpness of
   the constant and of the exponent 2, the corollaries on the residual tangle and on the negativity
   three-tangle, and the extension to mixed states with the convex-roof extended negativity.
-* **The bound is attained.** The review of the statement proved in a scratch file, which is not
-  part of this repository, that the Bell pair on AB times |0⟩ on C is normalized and has
-  N(A|B) = 1/2, N(A|C) = 0 and N(A|BC) = 1/2. So the hypothesis can be met, equality occurs, and
-  the version with a strict inequality is false.
+* **The bound is attained.** For the Bell pair (|00⟩ + |11⟩)/√2 on AB times |0⟩ on C,
+  ρ_AB^{T_A} is half the swap operator, with eigenvalues 1/2, 1/2, 1/2 and −1/2, so
+  N(A|B) = 1/2; ρ_AC is the product (1/2)·1 ⊗ |0⟩⟨0|, whose partial transpose is itself, so
+  N(A|C) = 0; and the two Schmidt coefficients across A|BC are 1/√2, so N(A|BC) = 1/2. So the
+  hypothesis can be met, equality occurs, and the version with a strict inequality is false. The
+  review of the statement also proved these values in Lean, in a scratch file that is not part of
+  this repository.
 * **Linter options.** [TraceNorm.lean](lean/E32/TraceNorm.lean) switches off two linters:
   `linter.unusedSectionVars` for the whole file and `linter.unusedVariables` for `neg_le_effect`.
   The statements of that file were fixed before the proofs, and some carry instance arguments, or a
@@ -192,7 +215,10 @@ Main.lean derives `negativity_eq_sum_neg_eigenvalues` from this.
   uses the Cauchy-Schwarz bound in row i and in row j together (`pair_bound`), bounding each
   off-diagonal term below by −(β_ij + β_ji)/2 (step 4). Here β_ij is Lyu's b_j for row i,
   multiplied by s_i². The sum of these bounds is controlled by the diagonal terms, as in his
-  Lemma 1. Neither the lemma for every set S nor the copositivity of M for every vector is stated.
+  Lemma 1. The matrix M is never defined and the lemma for every set S is not stated. But
+  `core_inequality` holds for every family of rows F_i with norms s_i, and taking F_i = t_i w_i,
+  with Lyu's unit vectors w_i and any t_i ≥ 0, gives tᵀ M t ≥ 0: it contains the copositivity of
+  M.
 
 ## Files
 
@@ -254,17 +280,32 @@ advisory and is not a submission.
   `propext`, `Classical.choice` and `Quot.sound`, and replayed every module with `leanchecker`.
 * On this Lean 4.37.1 version, on 24 December 2026: every module was compiled in dependency order
   with warnings as errors (Challenge.lean printed only the warning for its `sorry`), and the axioms
-  were printed. The record is [output/axioms.txt](output/axioms.txt). It was made with the compile
-  tools of the proof campaign, which call the same `lean` binary with the same options as build.sh;
-  the leanchecker replay of build.sh and `lake comparator` were not part of that run. A further
-  check found that the E32 declarations reachable from the statement have identical hashes in the
-  environments of Challenge and of Solution, a local stand-in for Comparator.
+  were printed. The record is [output/axioms.txt](output/axioms.txt); it predates the rewording of
+  some comments and docstrings, so its line number for the `sorry` is one less than in the current
+  Challenge.lean. It was made with the compile tools of the proof campaign, which call the same
+  `lean` binary with the same options as build.sh; the leanchecker replay of build.sh and
+  `lake comparator` were not part of that run. A further check found that the E32 declarations
+  reachable from the statement have identical hashes in the environments of Challenge and of
+  Solution, a local stand-in for Comparator.
+* On this Lean 4.37.1 version, later on 24 December 2026 (Pacific time), a clean-room check: a
+  local script copied the eight .lean files of `lean/` into a new empty directory, scanned them
+  for forbidden constructs (none was found), compiled every module with warnings as errors
+  (Challenge.lean was allowed only the warning for its `sorry`), printed the axioms of
+  `E32.negativityMonogamy` through Solution (`propext`, `Classical.choice` and `Quot.sound`), and
+  replayed all eight modules (E32.Defs, E32.TraceNormAux, E32.TraceNorm, E32.Blocks, E32.Schmidt,
+  E32.Main, Challenge and Solution) in Lean's kernel with leanchecker 4.37.1. Everything passed.
+  The report is [output/replay.txt](output/replay.txt); the files it checked are those of this
+  repository.
+* `lake comparator` has not been run locally; Palomar's verification runs it.
 
 ## Review
 
 All reviewers were AI agents, run separately from the agents that wrote the proofs. No human
-expert has reviewed the statement or the proofs. The checks below are in scratch files that are
-not part of this repository, except the axiom report.
+expert has reviewed the statement or the proofs. By Lyu's account his proof was found with Claude
+Opus 5.5 and Gemini, so the Claude agents that reviewed the statement here are not independent of
+a system that helped produce the argument. The kernel check of the proof does not depend on them;
+the reading of the statement does. The checks below are in scratch files that are not part of
+this repository, except the axiom report and the replay report in [output/](output).
 
 * **Statement review**, before the proofs were written. The index conventions were checked by
   `rfl` against the paper's ⟨i,k|ρ^{T_A}|j,l⟩ = ⟨j,k|ρ|i,l⟩ and against the formulas for |ψ⟩⟨ψ|,
@@ -288,30 +329,38 @@ not part of this repository, except the axiom report.
 ## The port to Lean 4.37.1
 
 The proof was first written and audited for Lean 4.33.0 and Mathlib v4.33.0, then ported to Lean
-4.37.1, Mathlib v4.37.1 and the module system, as the Palomar registry requires. The port changed
-no definition and no statement. Apart from the module-system header lines and some docstrings,
-Defs.lean is unchanged, and a script generated Challenge.lean from it. The port made two kinds of
-change in the proofs. It replaced `if_pos`, `if_neg`, `if_true` and `if_false`, which Lean 4.37.1
-deprecates, by their successors. It also wrote `Matrix.mul_apply` and `Matrix.one_apply` in full,
-because under `open Matrix` the bare names now refer to new root-level lemmas of Mathlib.
+4.37.1, Mathlib v4.37.1 and the module system (Palomar requires Lean v4.35.0-rc2 or later and the
+module system). The port changed no definition and no statement. Apart from the module-system header
+lines and some docstrings, Defs.lean is unchanged, and a script generated Challenge.lean from it.
+The port made two kinds of change in the proofs. It replaced `if_pos`, `if_neg`, `if_true` and
+`if_false`, which Lean 4.37.1 deprecates, by their successors. It also wrote `Matrix.mul_apply` and
+`Matrix.one_apply` in full, because under `open Matrix` the bare names now refer to new root-level
+lemmas of Mathlib.
 
 ## Credits
 
-The theorem and the strategy of the proof are due to Liuke Lyu ("Quantum Negativity Is
-Monogamous", arXiv:2611.40361v2). The conjecture is due to Huan He and Guifré Vidal
-(arXiv:1401.5843); according to Lyu, the same inequality, normalized differently, appeared earlier
-for qudits in Kim, Joo and Lee ("Constraint on teleportation over multipartite pure states", Eur.
-Phys. J. D 65, 593 (2011)), and Ou and Fan proved it for three qubits ("Monogamy inequality in
-terms of negativity for three-qubit states", Phys. Rev. A 75, 062308 (2007)). The negativity is
-that of Vidal and Werner ("Computable measure of entanglement", Phys. Rev. A 65, 032314 (2002)).
-Lyu's paper states that its theorem and proof were developed in collaboration with Claude Opus 5.5
-(Anthropic) and Gemini (Google).
+The theorem and the strategy of the proof are due to Liuke Lyu ("Quantum Negativity Is Monogamous",
+arXiv:2611.40361v2). The conjecture in arbitrary dimensions is due to Huan He and Guifré Vidal
+(arXiv:1401.5843), who gave numerical evidence for it; according to Lyu, the same inequality, with
+the negativities normalized by d − 1, appeared earlier for qudits in Kim, Joo and Lee ("Constraint
+on teleportation over multipartite pure states", Eur. Phys. J. D 65, 593 (2011)), and Ou and Fan
+proved it for three qubits ("Monogamy inequality in terms of negativity for three-qubit states",
+Phys. Rev. A 75, 062308 (2007)). The negativity is that of Vidal and Werner ("Computable measure of
+entanglement", Phys. Rev. A 65, 032314 (2002)). Lyu's paper states that its theorem and proof were
+developed in collaboration with Claude Opus 5.5 (Anthropic) and Gemini (Google).
 
 The trace-norm library ([TraceNormAux.lean](lean/E32/TraceNormAux.lean),
 [TraceNorm.lean](lean/E32/TraceNorm.lean)) was written for this campaign of formalizations of Open
-Quantum Problems entries and is shared with the formalization of entry E36. The diagonalization
-step of `exists_rot_orthogonal` adapts the theorem `schmidt` of `Purifier.lean` in the author's own
-Lean library, as a comment in [Schmidt.lean](lean/E32/Schmidt.lean) says. The layout follows the
+Quantum Problems entries and is shared with the formalization of entry E36
+([Kuprel/oqm-e36](https://github.com/Kuprel/oqm-e36), a different result, prepared for a
+separate Palomar submission); the two copies of these files have the same statements and proofs, in the namespaces
+E32 and E36. Some of its lemmas, such as `traceNorm_kronecker`, `exists_schmidt`,
+`traceNorm_vecMulVec` and `neg_le_effect`, are not used in the proof of E32. The diagonalization
+step of `exists_rot_orthogonal` adapts the theorem `schmidt` of
+[lean/math/Purifier.lean](https://github.com/Kuprel/quantum/blob/308d3b7d97d42898c6716e79e3217bc2d33fdb50/lean/math/Purifier.lean)
+in Brett Kuprel's own Lean library [Kuprel/quantum](https://github.com/Kuprel/quantum), as a
+comment in [Schmidt.lean](lean/E32/Schmidt.lean) says; nothing else is taken from that library,
+which contains no statement or proof of the negativity inequality. The layout follows the
 [Palomar template](https://github.com/PalomarRegistry/PalomarTemplate).
 
 ## AI use

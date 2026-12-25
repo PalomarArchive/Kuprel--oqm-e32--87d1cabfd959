@@ -14,7 +14,8 @@ The definitions below are copied without change from `E32/Defs.lean`. This file 
 `E32.negativityMonogamy`, stated with `sorry`: the `sorry` marks the statement to be proved and is
 not a proof. `Solution.lean` imports the proof in `E32/Main.lean`, and Comparator checks that the
 two statements, and the definitions they use, agree. The claimed proof is due to Liuke Lyu
-(arXiv:2611.40361v2, Theorem 1); only the inequality of that theorem is formalized.
+(arXiv:2611.40361v2), whose Theorem 1 is this inequality; the paper's other claims (the equality
+cases, sharpness, the corollaries and the mixed-state extension) are not formalized.
 -/
 
 open Matrix

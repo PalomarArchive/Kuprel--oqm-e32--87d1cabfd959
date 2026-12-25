@@ -12,7 +12,10 @@ project:
     T_A the partial transpose on A. This is the monogamy of the squared negativity that He and
     Vidal conjectured for systems of arbitrary dimension (2015), catalogued as Open Quantum
     Problems entry E32, and claimed as Theorem 1 of Lyu, "Quantum Negativity Is Monogamous"
-    (arXiv:2611.40361v2, 2026). The Lean proof follows Lyu's argument. A unitary on A, which
+    (arXiv:2611.40361v2, 2026). According to Lyu, the inequality was known before only in special
+    cases (three qubits, 2 ⊗ 2 ⊗ 2ⁿ, 2 ⊗ 2 ⊗ 3, and a qubit A with d_B = d_C); in all dimensions it
+    gives a computable entanglement measure with a monogamy relation, where the squared
+    concurrence fails beyond qubits. The Lean proof follows Lyu's argument. A unitary on A, which
     changes none of the three negativities, makes the rows of ψ orthogonal; an explicit
     contraction and the duality between the trace norm and contractions then give
     N(A|BC) ≥ ((Σ s_i)² − Σ s_i²)/2 for the row norms s_i. The negativities of ρ_AB and ρ_AC are
@@ -66,12 +69,14 @@ sources:
       matrix M. The bound of Lemma 1(b) and the Cauchy-Schwarz inequality are used in row i and in
       row j together (pair_bound). This bounds each off-diagonal term below by −(β_ij + β_ji)/2,
       where β_ij is the paper's b_j for row i multiplied by s_i². The sum of these bounds is
-      controlled by the diagonal terms, as in Lemma 1(c). Neither Lemma 1 itself, for every set S
-      of indices, nor the copositivity of M for every vector is stated. The characterization of the
-      equality cases (new in version 2), the
-      sharpness examples, the corollaries and the mixed-state extension are not formalized. The
-      paper's acknowledgements say that its theorem and proof were developed in collaboration with
-      Claude Opus 5.5 (Anthropic) and Gemini (Google).
+      controlled by the diagonal terms, as in Lemma 1(c). Lemma 1 itself, for every set S of
+      indices, is not stated and M is never defined; but core_inequality holds for every family of
+      rows F_i with norms s_i, and taking F_i = t_i w_i with the paper's unit vectors w_i and any
+      t_i ≥ 0 gives tᵀ M t ≥ 0, so it contains the copositivity of M. The characterization of the
+      equality cases (new in version 2), the sharpness examples, the corollaries and the
+      mixed-state extension are not formalized. The paper's acknowledgements say that its theorem
+      and proof were developed in collaboration with Claude Opus 5.5 (Anthropic) and Gemini
+      (Google). The preprint contains no Lean code.
   - title: "Disentangling theorem and monogamy for entanglement negativity"
     authors:
       - "Huan He"
@@ -82,10 +87,13 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Poses the question. As the catalogue entry describes, He and Vidal recalled the three-qubit
-      case, found no violation in numerical searches over random pure states of m ⊗ m ⊗ m systems
-      for m = 2, 3, 4, and conjectured the inequality for arbitrary three-party systems. Their
-      disentangling theorem is neither formalized nor used here.
+      Poses the question. This paper was not read for this formalization. As the catalogue entry,
+      whose reviewers read it in full, describes, He and Vidal recalled the three-qubit case, found
+      no violation in numerical searches over random pure states of m ⊗ m ⊗ m systems for
+      m = 2, 3, 4, and conjectured the inequality for pure states of arbitrary three-party systems.
+      They also tested numerically, for four qubits, a generalization to more parties, which Lyu
+      leaves open and which is not addressed here. Their disentangling theorem is neither
+      formalized nor used here.
   - title: "Constraint on teleportation over multipartite pure states"
     authors:
       - "Jeong San Kim"
@@ -109,9 +117,10 @@ sources:
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Proves the inequality for three qubits, as Lyu's paper and the catalogue entry report. The
-      formalization covers all finite dimensions and does not use this result. This paper was not
-      read for this formalization.
+      Proves the inequality for three qubits, as Lyu's paper reports (the catalogue entry records
+      that the three-qubit case had been proved, without naming its authors). The formalization
+      covers all finite dimensions and does not use this result. This paper was not read for this
+      formalization.
   - title: "Computable measure of entanglement"
     authors:
       - "Guifré Vidal"
@@ -124,6 +133,43 @@ sources:
     note: >-
       Cited by Lyu for the negativity N(ρ) = (‖ρ^{T_A}‖₁ − 1)/2, the quantity in the statement.
       This paper was not read for this formalization.
+  - title: "On a block matrix inequality quantifying the monogamy of the negativity of entanglement"
+    authors:
+      - "Koenraad M. R. Audenaert"
+    id: "arXiv:1409.0099"
+    type: "paper"
+    location: "Linear Multilinear Algebra 63, 2526–2536 (2015), doi:10.1080/03081087.2015.1024193"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited by Lyu for the reformulation of the inequality as a block-matrix inequality and for
+      the case of a qubit A with d_B = d_C; not used here. This paper was not read for this
+      formalization.
+  - title: "Monogamy of αth power entanglement measurement in qubit systems"
+    authors:
+      - "Yu Luo"
+      - "Yongming Li"
+    id: "arXiv:1504.08169"
+    type: "paper"
+    location: "Ann. Phys. 362, 511–520 (2015), doi:10.1016/j.aop.2015.08.022"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited by Lyu for the case 2 ⊗ 2 ⊗ 2ⁿ; not used here. This paper was not read for this
+      formalization.
+  - title: "Monogamy of Logarithmic Negativity and Logarithmic Convex-Roof Extended Negativity"
+    authors:
+      - "Li-Min Gao"
+      - "Feng-Li Yan"
+      - "Ting Gao"
+    id: "arXiv:2007.09573"
+    type: "paper"
+    location: "Results Phys. 31, 104983 (2021), doi:10.1016/j.rinp.2021.104983"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Cited by Lyu for the case 2 ⊗ 2 ⊗ 3; not used here. This paper was not read for this
+      formalization.
   - title: "E32: Monogamy of the squared negativity for three parties"
     id: "https://openquantumproblems.com/p/E32"
     type: "web discussion"
@@ -138,9 +184,25 @@ sources:
       The Open Quantum Problems catalogue entry, which states the question in this form and lists
       Lyu's paper as a claimed solution (status: claimed solved). When this formalization was made,
       its Lean field read "Not formalized". The statement in Challenge.lean was written from this
-      entry and checked against the paper.
+      entry and checked against the paper. On 24 December 2026 neither the Palomar registry nor
+      google-deepmind/formal-conjectures had an entry on the monogamy of the negativity; no wider
+      search for earlier formalizations was made.
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://github.com/Kuprel/quantum/blob/308d3b7d97d42898c6716e79e3217bc2d33fdb50/lean/math/Purifier.lean"
+    relationship: "adapts"
+    note: >-
+      Earlier Lean work by the same author: Purifier.lean in Brett Kuprel's Lean library
+      Kuprel/quantum. The diagonalization step of exists_rot_orthogonal in E32/Schmidt.lean adapts
+      the proof of its theorem schmidt, as a comment there says; nothing else is taken from it, and
+      the library contains no statement or proof of the negativity inequality.
+  - id: "https://github.com/Kuprel/oqm-e36"
+    relationship: "other"
+    note: >-
+      The formalization of Open Quantum Problems entry E36, a different result, prepared for a
+      separate Palomar submission. It contains the same trace-norm modules as E32/TraceNormAux.lean and
+      E32/TraceNorm.lean, with the same statements and proofs in the namespace E36. They were
+      written for this campaign and are used here only by the proof, not by Challenge.lean.
 
 status:
   scope: >-
@@ -179,7 +241,9 @@ automation:
       framework: "Claude Code"
       tool_setup: >-
         Anthropic's Claude, running as Claude Code agents directed by Brett Kuprel on 24 December
-        2026, wrote everything in this repository. claude-opus-5-6 wrote the Lean statement
+        2026, wrote every Lean file, script and document in this repository; LICENSE is the
+        standard Apache-2.0 text of the Palomar template, and lean/lake-manifest.json is the
+        template's manifest with the package name changed. claude-opus-5-6 wrote the Lean statement
         (E32/Defs.lean), the statements of the trace-norm library and a proof plan from Lyu's
         paper, reviewed the statement in a separate agent, and wrote Blocks.lean (the row-dominance
         argument) and a draft of the trace-norm proofs. claude-opus-5-5 completed the trace-norm
@@ -208,7 +272,7 @@ fidelity:
   divergences: >-
     None in the statement, which is Theorem 1 of the paper. Modelling choices: (1) a pure state is
     a function on Fin dA × Fin dB × Fin dC, a unit vector in a fixed product basis, which covers
-    every state of finite-dimensional parties once bases are chosen; if a dimension is 0 the
+    every pure state of finite-dimensional parties once bases are chosen; if a dimension is 0 the
     hypothesis cannot hold and the statement is vacuous. (2) The negativity is defined by the
     formula (‖ρ^{T_A}‖₁ − 1)/2 for every square matrix, so it is −1/2 for the zero matrix; for
     Hermitian matrices of trace one, which include the three matrices of the theorem, it equals
@@ -224,7 +288,10 @@ review:
     - "Claude (claude-opus-5-5), an audit agent"
   notes: >-
     Both reviewers are agents of the AI system that wrote the code, run separately from the agents
-    that wrote the proofs; no human expert has reviewed the statement or the proofs. Before the
+    that wrote the proofs; no human expert has reviewed the statement or the proofs. By Lyu's
+    account his proof was found with Claude Opus 5.5 and Gemini, so the Claude agents that reviewed
+    the statement here are not independent of a system that helped produce the argument; the
+    kernel check of the proof does not depend on them, the reading of the statement does. Before the
     proofs were written, the statement-review agent compared the statement with the catalogue
     entry and the paper: it checked the index conventions by rfl in Lean, proved in a scratch file
     that traceNorm agrees with the trace of the square root of Mᴴ M given by the continuous
@@ -235,11 +302,15 @@ review:
     the axioms, replayed every module with leanchecker, checked every definition against the paper,
     read every docstring and comment, and checked small cases in Lean: the trace norms of five
     small matrices, a product state, and the GHZ state. After the port to Lean 4.37.1, every module
-    was compiled
-    again with warnings as errors, the axioms were checked again, the audit's Lean checks passed
-    again, and the E32 declarations reachable from the statement had identical hashes in the
-    Challenge and Solution environments. These checks are in scratch files outside the
-    repository, except the axiom report in output/axioms.txt.
+    was compiled again with warnings as errors, the axioms were checked again, the audit's Lean
+    checks passed again, and the E32 declarations reachable from the statement had identical
+    hashes in the Challenge and Solution environments. A clean-room check of the Lean 4.37.1
+    version then copied the eight .lean files into an empty directory, compiled them with warnings
+    as errors, printed the axioms of E32.negativityMonogamy and replayed all eight modules with
+    leanchecker 4.37.1; everything passed (output/replay.txt). lake comparator has not been run
+    locally; Palomar's verification runs it. These checks are in scratch files outside the
+    repository, except the axiom report in output/axioms.txt and the replay report in
+    output/replay.txt.
 
 alignment:
   namespace: "E32"
@@ -267,6 +338,8 @@ acknowledgements: >-
   Lean 4 and Mathlib. The repository layout follows the Palomar template
   (PalomarRegistry/PalomarTemplate). The trace-norm modules (E32/TraceNormAux.lean,
   E32/TraceNorm.lean) were written for this campaign of formalizations of Open Quantum Problems
-  entries and are shared with the formalization of entry E36. The diagonalization step of
-  exists_rot_orthogonal in E32/Schmidt.lean adapts the theorem schmidt of Purifier.lean in Brett
-  Kuprel's own Lean library, as a comment there says.
+  entries and are shared with the formalization of entry E36 (Kuprel/oqm-e36), whose copies have
+  the same statements and proofs in the namespace E36. The diagonalization step of
+  exists_rot_orthogonal in E32/Schmidt.lean adapts the theorem schmidt of lean/math/Purifier.lean
+  in Brett Kuprel's own Lean library (https://github.com/Kuprel/quantum, commit 308d3b7d), as a
+  comment there says.

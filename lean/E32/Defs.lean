@@ -9,9 +9,9 @@ He and Vidal (arXiv:1401.5843) conjectured that every pure state `ψ` of three p
 `C` of arbitrary finite dimensions satisfies `N(A|B)² + N(A|C)² ≤ N(A|BC)²`, where `N` is the
 negativity.
 
-The claimed proof is due to Liuke Lyu (arXiv:2611.40361v2, Theorem 1). `E32/Main.lean` proves
-`NegativityMonogamy` along his route. Only the inequality of Theorem 1 is formalized, not the
-characterization of the equality cases or the other claims of that paper.
+The claimed proof is due to Liuke Lyu (arXiv:2611.40361v2), whose Theorem 1 is this inequality.
+`E32/Main.lean` proves `NegativityMonogamy` along his route. The paper's other claims (the
+equality cases, sharpness, the corollaries and the mixed-state extension) are not formalized.
 -/
 
 open Matrix

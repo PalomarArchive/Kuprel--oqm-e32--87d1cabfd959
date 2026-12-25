@@ -1,0 +1,36 @@
+# Fresh strict build and kernel replay of this repository's Lean files with Lean 4.37.1 and Mathlib
+# v4.37.1 (commit 58f6e1ab), on 2026-12-24 between 16:18 and 16:20 Pacific time (2026-12-25 00:18
+# to 00:20 UTC). A local script copied the eight .lean files into a new empty directory (their
+# SHA-256 hashes equal those of the files in lean/), scanned them for forbidden constructs (sorry
+# outside Challenge.lean, admit, native_decide, axiom, unsafe, extern, implemented_by, macros and
+# similar; none was found), compiled every module in dependency order with -j1
+# -DautoImplicit=false -DwarningAsError=true (Challenge.lean without warningAsError, and allowed to
+# warn only about its deliberate sorry, which was its only warning), printed the axioms of the
+# compared theorem through Solution, and replayed every module in Lean's kernel with leanchecker
+# 4.37.1. The lean and leanchecker binaries ran through local wrapper scripts; lake was not used,
+# and neither was lake comparator, which Palomar's verification runs. The times are wall-clock
+# seconds; modules ran up to three at a time. The report follows, without its line naming the
+# local working directory. An earlier run of the same script, on the files before some of their
+# comments and docstrings were reworded, also passed the same day.
+== forbidden constructs (Challenge.lean is expected to contain sorry)
+== strict build of 8 modules, 1693 lines
+ok   E32/Defs (6 s)
+ok   Challenge (6 s)
+ok   E32/TraceNormAux (7 s)
+ok   E32/Blocks (13 s)
+ok   E32/TraceNorm (11 s)
+ok   E32/Schmidt (9 s)
+ok   E32/Main (12 s)
+ok   Solution (4 s)
+== axioms (through Solution)
+'E32.negativityMonogamy' depends on axioms: [propext, Classical.choice, Quot.sound]
+== kernel replay (leanchecker 4.37.1)
+replayed E32.Main (13 s)
+replayed E32.Blocks (13 s)
+replayed E32.Defs (16 s)
+replayed E32.Schmidt (15 s)
+replayed E32.TraceNormAux (17 s)
+replayed E32.TraceNorm (18 s)
+replayed Challenge (13 s)
+replayed Solution (12 s)
+PASS
